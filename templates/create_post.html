@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Post{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <div class="page-title">
+            <h1>Create New Post</h1>
+            <p>Share campus updates and information with the community</p>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <div class="form-card">
+            <form method="post" enctype="multipart/form-data" class="create-form">
+                <div class="form-group">
+                    <label for="title" class="form-label">Post Title</label>
+                    <input type="text" id="title" name="title" class="form-input" 
+                           placeholder="Enter a descriptive title for your post" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea id="description" name="description" class="form-textarea" 
+                              placeholder="Describe what you're sharing about..." rows="4" required></textarea>
+                </div>
+
+                
+
+                <div class="form-group">
+                    <label for="media_files" class="form-label">Images / Videos</label>
+                    <input type="file" id="media_files" name="media_files" class="form-input" accept="image/*,video/*" multiple>
+                    <p class="form-help">Optional. You can upload multiple images or videos. Max 50MB each.</p>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{{ url_for('index') }}" class="btn btn-outline">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Cancel</span>
+                    </a>
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-plus"></i>
+                        <span>Create Post</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

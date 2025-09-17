@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <div class="page-title">
+            <h1>Your Profile</h1>
+            <p>Manage your account and view your activity</p>
+        </div>
+    </div>
+
+    <div class="profile-container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="profile-info">
+                    <h2>{{ session.username }}</h2>
+                    <p class="profile-role">
+                        {% if session.get('is_admin') %}
+                            <i class="fas fa-crown"></i>
+                            <span>Administrator</span>
+                        {% else %}
+                            <i class="fas fa-user"></i>
+                            <span>Community Member</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <div class="stat-number">{{ posts_created or 0 }}</div>
+                    <div class="stat-label">Posts Created</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">{{ upvotes_given or 0 }}</div>
+                    <div class="stat-label">Upvotes Given</div>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <a href="{{ url_for('create_post') }}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    <span>Create New Post</span>
+                </a>
+                <a href="{{ url_for('index') }}" class="btn btn-outline">
+                    <i class="fas fa-home"></i>
+                    <span>View Feed</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="profile-content">
+            <div class="content-section">
+                <h3>Recent Activity</h3>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <i class="fas fa-info-circle"></i>
+                        <div class="activity-content">
+                            <p>Welcome to Campus Live! Start by creating your first post or exploring the community feed.</p>
+                            <span class="activity-time">Just now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

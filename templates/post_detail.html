@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Post Details{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <div class="page-title">
+            <h1>{{ resource.name }}</h1>
+            <p>{{ status.status_message if status else '' }}</p>
+        </div>
+        <div>
+            <a href="{{ url_for('my_posts') }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to My Posts</a>
+        </div>
+    </div>
+
+    {% if media_files and media_files|length > 0 %}
+        <div class="media-gallery large">
+            {% for m in media_files %}
+                <div class="media-item">
+                    {% if m.file_type == 'image' %}
+                        <img src="{{ m.public_url }}" alt="{{ m.file_name }}" class="media-thumb">
+                    {% elif m.file_type == 'video' %}
+                        <video controls class="media-thumb">
+                            <source src="{{ m.public_url }}" type="{{ m.mime_type }}">
+                        </video>
+                    {% else %}
+                        <div class="media-doc">
+                            <i class="fas fa-file"></i>
+                            <a href="{{ m.public_url }}" target="_blank">{{ m.file_name }}</a>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No media uploaded for this post.</p>
+    {% endif %}
+{% endblock %}
+
+

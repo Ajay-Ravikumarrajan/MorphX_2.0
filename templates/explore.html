@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Explore{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <div class="page-title">
+            <h1>Explore</h1>
+            <p>See recent images and videos shared by others</p>
+        </div>
+        {% if session.get('username') %}
+        <div class="page-actions">
+            <a href="{{ url_for('create_post') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus"></i>
+                <span>Create New Post</span>
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if media_items %}
+        <div class="post-grid post-grid-tight" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;align-items:start;">
+            {% for item in media_items %}
+                <div class="post-card compact" style="text-align:center;">
+                    <div class="post-card-inner" style="display:flex;flex-direction:column;gap:10px;">
+                        <div class="post-media" style="width:100%;">
+                            {% if item.file_type == 'image' %}
+                                <img src="{{ item.public_url }}" alt="{{ item.file_name }}" class="media-cover" style="width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:10px;" onerror="this.src='https://via.placeholder.com/600x600?text=Image'">
+                            {% elif item.file_type == 'video' %}
+                                <video muted playsinline class="media-cover" style="width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:#000;">
+                                    <source src="{{ item.public_url }}" type="{{ item.mime_type }}">
+                                </video>
+                            {% else %}
+                                <div class="media-placeholder" style="width:100%;aspect-ratio:1/1;border-radius:10px;background:var(--surface-2,#f3f4f6);display:flex;align-items:center;justify-content:center;color:#9ca3af;">
+                                    <i class="fas fa-file"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="post-body" style="display:flex;flex-direction:column;gap:6px;">
+                            <h3 class="post-title" style="margin:0;font-size:0.95rem;font-weight:600;line-height:1.2;">{{ item.resources.name if item.resources else 'Untitled' }}</h3>
+                            <div style="margin:0;color:#6b7280;font-size:0.82rem;">by {{ item.username }}</div>
+                            <div class="post-meta" style="margin:0;color:#9ca3af;font-size:0.78rem;">{{ (item.created_at or '')[:10] }}</div>
+                            <div class="post-actions" style="display:flex;justify-content:center;">
+                                <button type="button" class="btn btn-outline" style="padding:6px 10px;font-size:0.8rem;" onclick="upvotePost('{{ item.resource_id }}', this)">
+                                    <i class="fas fa-fire"></i>
+                                    <span class="upvote-count">{{ item.upvotes or 0 }}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No media yet.</p>
+    {% endif %}
+{% endblock %}
+
+

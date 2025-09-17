@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <div class="page-title">
+            <h1>Campus Live Feed</h1>
+            <p>Stay updated with real-time campus information and resources</p>
+        </div>
+        {% if session.get('username') %}
+        <div class="page-actions">
+            <a href="/create_post" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus"></i>
+                <span>Create New Post</span>
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="feed-container">
+        {% if posts %}
+            {% for post in posts %}
+            <div class="post-card">
+                <div class="post-image">
+                    {% if post.image_url %}
+                        <img src="{{ post.image_url }}" alt="{{ post.title }}">
+                    {% else %}
+                        <div class="post-image-placeholder">
+                            <i class="fas fa-image"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="post-content">
+                    <div class="post-header">
+                        <h2 class="post-title">{{ post.title }}</h2>
+                        <div class="post-actions">
+                            <button class="upvote-btn" onclick="upvotePost('{{ post.id }}', this)">
+                                <i class="fas fa-fire"></i>
+                                <span class="upvote-count">{{ post.upvotes }}</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    {% if post.description %}
+                    <p class="post-description">{{ post.description }}</p>
+                    {% endif %}
+                    
+                    <div class="post-tags">
+                        <span class="tag">
+                            <i class="fas fa-users"></i>
+                            <span>Crowd: {{ post.crowd or 'Unknown' }}</span>
+                        </span>
+                        <span class="tag">
+                            <i class="fas fa-utensils"></i>
+                            <span>Chips: {{ post.chips or 'Unknown' }}</span>
+                        </span>
+                        <span class="tag">
+                            <i class="fas fa-clock"></i>
+                            <span>Queue: {{ post.queue or 'Unknown' }}</span>
+                        </span>
+                    </div>
+                    
+                    {% if session.get('username') %}
+                    <div class="update-form">
+                        <h4>Update Status</h4>
+                        <form method="post" action="/update_post/{{ post.id }}">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="description_{{ post.id }}">Description</label>
+                                    <input type="text" id="description_{{ post.id }}" name="description" 
+                                           class="form-input" placeholder="Update description..." 
+                                           value="{{ post.description or '' }}">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="crowd_{{ post.id }}">Crowd Level</label>
+                                    <select id="crowd_{{ post.id }}" name="crowd" class="form-select">
+                                        <option value="Low" {% if post.crowd == 'Low' %}selected{% endif %}>Low</option>
+                                        <option value="Medium" {% if post.crowd == 'Medium' %}selected{% endif %}>Medium</option>
+                                        <option value="High" {% if post.crowd == 'High' %}selected{% endif %}>High</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="chips_{{ post.id }}">Chips Available</label>
+                                    <select id="chips_{{ post.id }}" name="chips" class="form-select">
+                                        <option value="Yes" {% if post.chips == 'Yes' %}selected{% endif %}>Yes</option>
+                                        <option value="No" {% if post.chips == 'No' %}selected{% endif %}>No</option>
+                                        <option value="Limited" {% if post.chips == 'Limited' %}selected{% endif %}>Limited</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="queue_{{ post.id }}">Queue Length</label>
+                                    <select id="queue_{{ post.id }}" name="queue" class="form-select">
+                                        <option value="None" {% if post.queue == 'None' %}selected{% endif %}>None</option>
+                                        <option value="Short" {% if post.queue == 'Short' %}selected{% endif %}>Short</option>
+                                        <option value="Medium" {% if post.queue == 'Medium' %}selected{% endif %}>Medium</option>
+                                        <option value="Long" {% if post.queue == 'Long' %}selected{% endif %}>Long</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i>
+                                        <span>Update</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <h3>No posts yet</h3>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
